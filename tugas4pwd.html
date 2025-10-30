@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tombol Scroll ke Atas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    /* Konten panjang agar bisa discroll */
+    .content {
+      height: 2500px;
+      background: linear-gradient(rgb(0, 0, 0), rgb(121, 17, 47));
+    }
+
+    /* Tombol scroll ke atas */
+    #btnTop {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 10px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      opacity: 0.5;
+      display: none;
+      transition: opacity 0.3s;
+    }
+
+    #btnTop:hover {
+      opacity: 1;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Dude Rezky Triadie</h1>
+  <p>Tugas Praktikum 4 Pemograman Web Dasar</p>
+
+  <div class="content"></div>
+
+  <button id="btnTop">⬆ Ke Atas</button>
+
+  <script>
+    const btnTop = document.getElementById("btnTop");
+
+    window.onscroll = function() {
+      if (window.scrollY > 500) {
+        btnTop.style.display = "block";
+      } else {
+        btnTop.style.display = "none";
+      }
+    };
+
+    btnTop.onclick = function() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+  </script>
+
+</body>
+</html>
